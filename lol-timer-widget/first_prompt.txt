@@ -1,0 +1,93 @@
+Prompt para la Creación de un Widget de Tracking de Hechizos para League of Legends
+Título del Proyecto: "LoL Summoner Spell Tracker Overlay"
+
+Objetivo Principal:
+Crear una aplicación de escritorio multiplataforma, utilizando el framework Electron, que funcione como un widget superpuesto (overlay) sobre el cliente del juego League of Legends. El propósito principal del widget es permitir al usuario rastrear los tiempos de enfriamiento de los hechizos de invocador de los campeones enemigos y comunicar esta información de manera rápida y eficiente al chat del equipo dentro del juego.
+
+Tecnologías Requeridas:
+
+Framework Principal: Electron.js
+
+Frontend: HTML5, CSS3, y JavaScript (se puede sugerir el uso de un framework como React.js o Vue.js para la reactividad de la interfaz).
+
+Backend (Lado de Electron): Node.js para la lógica de la aplicación, manejo de timers y posible comunicación con la API de League of Legends (LCU API).
+
+Funcionalidades Clave:
+
+Interfaz de Overlay (Superposición):
+
+La ventana principal de la aplicación debe ser transparente y sin bordes.
+
+Debe permanecer siempre por encima (alwaysOnTop) de otras aplicaciones, especialmente del cliente de League of Legends en modo pantalla completa o sin bordes.
+
+Debe ignorar los clics del ratón en las áreas transparentes (setIgnoreMouseEvents) para permitir la interacción normal con el juego. Solo los elementos interactivos del widget (botones, etc.) deben capturar los clics.
+
+Configuración Pre-Partida:
+
+El widget debe presentar una interfaz simple para que el usuario pueda seleccionar los 5 campeones enemigos y sus respectivos hechizos de invocador (Flash, Ignite, Teleport, etc.) al inicio de la partida.
+
+Idealmente, podría conectarse a la LCU API (League Client Update API) para detectar automáticamente a los campeones y sus hechizos de la partida actual, eliminando la necesidad de configuración manual.
+
+Sistema de Tracking en Tiempo Real:
+
+Por cada campeón enemigo, el widget debe mostrar los iconos de sus dos hechizos de invocador.
+
+Cuando el usuario haga clic en uno de los iconos de hechizo, el widget debe iniciar un temporizador de cuenta regresiva visible sobre ese icono, correspondiente al enfriamiento estándar de ese hechizo.
+
+Se deben tener en cuenta las reducciones de enfriamiento (por ejemplo, con las Botas de Lucidez o la runa Perspicacia Cósmica). El usuario debería poder ajustar esto si es necesario.
+
+Integración con el Chat del Juego:
+
+Esta es la funcionalidad más importante. Al hacer clic en un icono de hechizo para iniciar el temporizador, el widget debe generar automáticamente un mensaje predefinido para el chat del equipo.
+
+El mensaje debe ser claro y conciso. Por ejemplo: TOP Flash 300s o MID Ignite 180s.
+
+La aplicación debe ser capaz de simular las pulsaciones de teclado para:
+
+Abrir el chat del equipo (Enter).
+
+Pegar el mensaje generado.
+
+Enviar el mensaje (Enter).
+
+Se debe implementar de una manera que sea compatible con los términos de servicio de Riot Games, evitando la automatización que pueda ser detectada como trampa. El envío debe ser iniciado por una acción explícita del usuario (un clic).
+
+Interfaz de Usuario (UI) y Experiencia de Usuario (UX):
+
+El diseño debe ser minimalista y no intrusivo para no obstruir la visión del juego.
+
+Los temporizadores deben ser visualmente claros (números grandes, quizás con un cambio de color cuando el enfriamiento está a punto de terminar).
+
+El widget debe ser redimensionable y movible por la pantalla fácilmente.
+
+Debe incluir un botón para ocultar o mostrar rápidamente la interfaz.
+
+Estructura de Código Sugerida:
+
+main.js (Proceso Principal de Electron):
+
+Lógica para crear y gestionar la BrowserWindow (transparencia, siempre encima, etc.).
+
+Manejo de la comunicación entre el proceso principal y el de renderizado (IPC).
+
+Integración con módulos de Node.js para la simulación de teclado (ej. robotjs).
+
+renderer.js (Proceso de Renderizado):
+
+Lógica del frontend.
+
+Manejo de los eventos de clic del usuario.
+
+Actualización dinámica de la UI (temporizadores, iconos).
+
+Envío de solicitudes al proceso principal para ejecutar acciones del sistema (como escribir en el chat).
+
+style.css:
+
+Estilos para una apariencia limpia y moderna, con buena legibilidad sobre el juego.
+
+Consideraciones Adicionales:
+
+Cumplimiento de las Políticas de Riot Games: La solución debe evitar leer la memoria del juego o interactuar con el proceso del juego de formas no autorizadas. La comunicación a través de la LCU API y la simulación de entradas de teclado iniciadas por el usuario son, por lo general, métodos más seguros.
+
+Datos del Juego: Los enfriamientos de los hechizos deben estar actualizados según la versión actual de League of Legends. La aplicación podría obtener estos datos de un archivo de configuración local o de una API externa como la de Data Dragon.
